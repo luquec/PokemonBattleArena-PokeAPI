@@ -1,0 +1,22 @@
+# Pokémon Battle Arena
+
+Arena de batalla Pokémon hecha con HTML, CSS y JavaScript, usando la [PokéAPI](https://pokeapi.co/). No necesita API key ni backend.
+Video: https://youtu.be/DCdDW1VDeuE
+
+## Cómo funciona
+
+1. Escribís el nombre de un Pokémon en cada buscador y aparecen sugerencias.
+2. Al elegir uno se cargan su sprite, su HP y cuatro de sus movimientos.
+3. Con los dos luchadores elegidos, aparece el botón **¡Pelear!**.
+4. Cada movimiento quita un daño aleatorio al rival. Cuando uno llega a 0 HP, se anuncia al ganador y se puede jugar de nuevo.
+
+## Retos principales
+
+- **Debounce:** una función `debounce(fn, delay)` que descarta las llamadas intermedias mientras el usuario escribe y ejecuta solo la última tras una pausa de 600 ms. Así se hace un fetch por pausa y no uno por tecla.
+- **Respuestas que llegan tarde:** como la PokéAPI no tiene búsqueda, en cada pausa se pide la lista de nombres y se filtra. Si el usuario sigue escribiendo mientras llega la respuesta, se descarta para que no pise las sugerencias nuevas.
+
+## Tecnologías
+
+- HTML, CSS y JavaScript
+- `fetch` con `async/await`
+- [PokéAPI](https://pokeapi.co/)
