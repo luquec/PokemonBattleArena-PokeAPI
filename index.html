@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Battle Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Pokémon Arena</h1>
+
+    <div id="picker">
+
+        <div class="fighter-slot" id="slot-1">
+            <input type="text" id="search-1" placeholder="Buscar Pokémon 1...">
+            <ul id="suggestions-1"></ul>
+            <div id="details-1"></div>
+        </div>
+
+        <div class="fighter-slot" id="slot-2">
+            <input type="text" id="search-2" placeholder="Buscar Pokémon 2...">
+            <ul id="suggestions-2"></ul>
+            <div id="details-2"></div>
+        </div>
+    </div>
+
+    <button id="fight-button" hidden>¡Pelear!</button>
+
+    <div id="result" hidden>
+        <h2 id="result-text"></h2>
+        <button id="reset-button">Jugar de nuevo</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

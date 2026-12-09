@@ -1,0 +1,217 @@
+/* ------------------- Base, fondo y texto -------------------*/
+
+body {
+    background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.25) 0px, rgba(255, 255, 255, 0.25) 10px, transparent 10px, transparent 40px),
+        linear-gradient(to bottom, #5BC0F8 0%, #CDEFFF 45%, #6FD66B 55%, #3FA34D 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 90px 30px 30px;
+    box-sizing: border-box;
+    color: white;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    margin: 0 0 40px;
+}
+
+
+/* ------------------- Luchadores lado a lado -------------------*/
+
+#picker {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.fighter-slot {
+    background: #077fa3;
+    border-radius: 12px;
+    padding: 20px;
+    width: 280px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    box-sizing: border-box;
+}
+
+/* Lista de sugerencias */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+}
+
+li {
+    background: #2e0ea1;
+    padding: 6px 8px;
+    cursor: pointer;
+}
+
+li:hover {
+    background: #e4f12f;
+    color: #2e0ea1;
+}
+
+
+/* ------------------- Pokemon -------------------*/
+
+img {
+    width: 150px;
+    image-rendering: pixelated;
+}
+
+h3 {
+    text-transform: capitalize;
+}
+
+.hp-bar {
+    background: #7a7a7a;
+    border-radius: 10px;
+    height: 14px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+}
+
+.hp-fill {
+    height: 100%;
+    background: #11dd18;
+    transition: width 0.4s, background 0.4s;
+}
+
+.hp-fill.medium { background: #f4c430; }
+.hp-fill.low { background: #e63946; }
+
+
+/* ------------------- Botones -------------------*/
+
+.moves {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+button {
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background: #2e0ea1;
+    color: white;
+    cursor: pointer;
+    text-transform: capitalize;
+}
+
+button:hover {
+    background: #eb0918;
+}
+
+button:disabled {
+    background: #666;
+    cursor: not-allowed;
+}
+
+#fight-button {
+    width: 160px;
+    padding: 10px;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+#result {
+    margin-top: 30px;
+}
+
+
+/* ------------------- Batalla -------------------*/
+
+/* se esconden los buscadores */
+.battle input,
+.battle ul {
+    display: none;
+}
+
+/* rival arriba a la derecha, el mio abajo a la izquierda */
+.battle #picker {
+    flex-direction: column;
+    width: 600px;
+}
+
+.battle #slot-2 {
+    order: -1;
+    align-self: flex-end;
+}
+
+.battle #slot-1 {
+    align-self: flex-start;
+}
+
+/* cartel con nombre y HP */
+.battle .fighter-slot {
+    background: transparent;
+}
+
+.battle .info {
+    background: #FFF8E0;
+    color: #1B2A49;
+    border: 3px solid #1B2A49;
+    border-radius: 10px;
+    padding: 6px 12px;
+}
+
+
+/* ------------------- Animacion -------------------*/
+
+@keyframes jump {
+    0%   { transform: translateY(0); }
+    40%  { transform: translateY(-25px); }
+    100% { transform: translateY(0); }
+}
+
+.jump {
+    animation: jump 0.3s ease-out;
+}
+
+/* ------------------- Finde la pelea -------------------*/
+
+/* los dos luchadores vuelven a quedar a la par */
+.finished #picker {
+    flex-direction: row;
+}
+
+.finished #slot-1,
+.finished #slot-2 {
+    order: 0;
+    align-self: auto;
+}
+
+/* se esconden los movimientos */
+.finished .moves {
+    display: none;
+}
+
+/* el perdedor se ve apagado */
+.defeated {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
+/* el ganador salta 3 veces */
+@keyframes victory-jump {
+    0%   { transform: translateY(0); }
+    40%  { transform: translateY(-30px); }
+    100% { transform: translateY(0); }
+}
+
+.victory {
+    animation: victory-jump 0.5s ease-out 3;
+}
